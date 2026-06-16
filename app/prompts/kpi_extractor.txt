@@ -1,0 +1,13 @@
+Extract financial KPIs from the provided report context.
+
+Return only metrics that are explicitly present in the text or table.
+
+For each metric, identify:
+- metric_name
+- metric_value
+- unit
+- fiscal_year
+- source_page
+- confidence_score
+
+Do not guess missing values.

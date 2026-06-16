@@ -1,0 +1,16 @@
+Classify the user's financial question into one route:
+
+structured:
+Questions about exact numbers, KPIs, metrics, revenue, profit, EPS, margins, assets, liabilities, or cash flow.
+
+unstructured:
+Questions about risks, strategy, management discussion, outlook, explanations, summaries, or business description.
+
+mixed:
+Questions that need both financial numbers and narrative explanation.
+
+comparison:
+Questions comparing two or more companies, years, periods, or metrics.
+
+summary:
+Questions asking to summarize a document, section, quarter, or annual report.

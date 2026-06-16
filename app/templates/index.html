@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Advanced RAG Backend Test UI</p>
+                <h1>AI Financial Analysis Assistant</h1>
+                <p>
+                    Upload company reports, process PDFs, extract tables, create embeddings,
+                    and ask financial questions with citations.
+                </p>
+            </div>
+            <div class="status-pill">
+                FastAPI + PostgreSQL + FAISS + OpenAI
+            </div>
+        </header>
+
+        <main class="grid">
+            <section class="card">
+                <h2>1. Upload Financial Report</h2>
+                <p class="muted">
+                    Upload an annual report or earnings PDF. The backend will extract text,
+                    extract tables, chunk content, embed it, and store metadata.
+                </p>
+
+                <form id="uploadForm" class="form">
+                    <label>
+                        Company Name
+                        <input
+                            type="text"
+                            id="companyName"
+                            placeholder="Example: Tesla"
+                            required
+                        />
+                    </label>
+
+                    <label>
+                        Fiscal Year
+                        <input
+                            type="number"
+                            id="fiscalYear"
+                            placeholder="Example: 2024"
+                        />
+                    </label>
+
+                    <label>
+                        Report Type
+                        <select id="reportType">
+                            <option value="annual_report">Annual Report</option>
+                            <option value="quarterly_report">Quarterly Report</option>
+                            <option value="earnings_report">Earnings Report</option>
+                            <option value="balance_sheet">Balance Sheet</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        PDF File
+                        <input
+                            type="file"
+                            id="pdfFile"
+                            accept="application/pdf"
+                            required
+                        />
+                    </label>
+
+                    <button type="submit">Upload Report</button>
+                </form>
+
+                <div id="uploadStatus" class="message"></div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>2. Reports</h2>
+                        <p class="muted">Refresh after uploading. Wait until status becomes ready.</p>
+                    </div>
+                    <button id="refreshReports" class="secondary">Refresh</button>
+                </div>
+
+                <div id="reportsList" class="reports-list">
+                    <p class="muted">No reports loaded yet.</p>
+                </div>
+            </section>
+
+            <section class="card wide">
+                <h2>3. Ask Advanced RAG Question</h2>
+                <p class="muted">
+                    Select a ready report, ask a question, and the backend will route it through
+                    structured, unstructured, mixed, summary, or comparison retrieval.
+                </p>
+
+                <form id="chatForm" class="form">
+                    <label>
+                        Report
+                        <select id="reportSelect">
+                            <option value="">All reports / no specific report</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Question
+                        <textarea
+                            id="query"
+                            rows="4"
+                            placeholder="Example: What are the main risks mentioned in this report?"
+                            required
+                        ></textarea>
+                    </label>
+
+                    <label>
+                        Top K Chunks
+                        <input
+                            type="number"
+                            id="topK"
+                            value="6"
+                            min="1"
+                            max="20"
+                        />
+                    </label>
+
+                    <button type="submit">Ask Question</button>
+                </form>
+
+                <div id="chatStatus" class="message"></div>
+
+                <div id="answerBox" class="answer-box hidden">
+                    <div class="answer-meta">
+                        <span id="routeBadge" class="route-badge"></span>
+                        <span id="contextCount"></span>
+                    </div>
+
+                    <h3>Answer</h3>
+                    <div id="answerText" class="answer-text"></div>
+
+                    <h3>Citations</h3>
+                    <div id="citationsList" class="citations-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
